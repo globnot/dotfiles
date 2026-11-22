@@ -17,6 +17,7 @@
         "custom/fan",
         "disk",
         "battery",
+        "custom/ethernet",
         "network",
         "custom/vpn",
         "custom/bluetooth",
@@ -42,6 +43,17 @@
         "format": "{:%H:%M   %a %d %b}",
         "tooltip": false,
         "on-click": "gnome-calendar"
+    },
+    "custom/ethernet": {
+        // Le module "network" natif est épingle sur l'interface wifi (voir
+        // juste en dessous) : ce module séparé couvre le filaire
+        // (port physique ou adaptateur USB-C, nom d'interface imprévisible
+        // pour ce dernier, d'où le filtre par type plutôt que par nom dans
+        // le script).
+        "exec": "$HOME/.config/waybar/scripts/ethernet-status.sh",
+        "return-type": "json",
+        "interval": 3,
+        "on-click": "$HOME/.config/hypr/scripts/gnome-panel.sh network"
     },
     "network": {
         // Épingle le module sur l'interface wifi : sans ça, la fausse
