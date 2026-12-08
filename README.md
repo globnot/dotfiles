@@ -124,7 +124,7 @@ AUR via `yay`), clone oh-my-zsh/powerlevel10k, active les services
 système, crée les liens symboliques et déploie le thème SDDM :
 
 ```sh
-git clone git@github.com:globnot/Dotfiles.git ~/Dotfiles
+git clone git@github.com:globnot/dotfiles.git ~/Dotfiles
 cd ~/Dotfiles
 ./bootstrap.sh
 ```
