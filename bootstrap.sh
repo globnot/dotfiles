@@ -37,7 +37,7 @@ PACMAN_CORE=(
     waybar kitty rofi swaync sddm nautilus btop fastfetch nwg-dock-hyprland
     gnome-control-center polkit-kde-agent xdg-desktop-portal-hyprland uwsm
     qt5-wayland qt6-wayland qt5ct qt6ct gnome-keyring
-    zsh git neovim atuin zoxide eza fd fzf python
+    zsh git neovim atuin zoxide eza fd fzf python ripgrep
     grim slurp swappy libnotify brightnessctl trash-cli playerctl
     ttf-jetbrains-mono-nerd noto-fonts-emoji power-profiles-daemon
     pipewire-alsa pipewire-jack pipewire-pulse wireplumber
