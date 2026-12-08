@@ -1,8 +1,9 @@
 #!/bin/bash
 # Génère ~/.config/clangd/config.yaml en scannant $HOME/Code : pour chaque
 # projet (racine contenant un Makefile), génère un compile_commands.json
-# (dans un cache local, hors du repo du projet) listant chaque .c avec ses
-# -I, puis référence ce cache dans un fragment clangd conditionné par
+# (dans un cache local, hors du repo du projet) listant chaque .c (cc) et
+# chaque .cpp (c++ -std=c++98) avec ses -I (dossiers contenant des .h ou des
+# .hpp), puis référence ce cache dans un fragment clangd conditionné par
 # PathMatch. Le compile_commands.json permet à clangd d'indexer tout le
 # projet en arrière-plan, donc "go to definition" (gd) saute bien dans le
 # .c et pas seulement dans le prototype du .h.
@@ -56,7 +57,7 @@ done
   for root in "${roots[@]}"; do
     header_dirs=()
     while IFS= read -r d; do
-      if compgen -G "$d"/*.h >/dev/null 2>&1; then
+      if compgen -G "$d"/*.h >/dev/null 2>&1 || compgen -G "$d"/*.hpp >/dev/null 2>&1; then
         header_dirs+=("-I$d")
       fi
     done < <(
@@ -67,7 +68,7 @@ done
     [ "${#header_dirs[@]}" -eq 0 ] && continue
 
     mapfile -t c_files < <(
-      find "$root" -maxdepth 6 \( -name .git -o -name objs -o -name obj \) -prune -o -type f -name '*.c' -print 2>/dev/null \
+      find "$root" -maxdepth 6 \( -name .git -o -name objs -o -name obj \) -prune -o -type f \( -name '*.c' -o -name '*.cpp' \) -print 2>/dev/null \
         | sort -u
     )
 
@@ -81,7 +82,11 @@ done
         for f in "${c_files[@]}"; do
           [ "$first" -eq 0 ] && printf ','
           first=0
-          printf '{"directory":"%s","file":"%s","arguments":["cc","-Wall","-Wextra"' "$root" "$f"
+          case "$f" in
+            *.cpp) compiler='"c++","-std=c++98"' ;;
+            *)     compiler='"cc"' ;;
+          esac
+          printf '{"directory":"%s","file":"%s","arguments":[%s,"-Wall","-Wextra"' "$root" "$f" "$compiler"
           for inc in "${header_dirs[@]}"; do
             printf ',"%s"' "$inc"
           done
