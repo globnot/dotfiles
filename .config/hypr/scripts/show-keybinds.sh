@@ -65,4 +65,16 @@ Ctrl+R — Historique de commandes (atuin, recherche floue)
 n / nn — Norminette (dossier courant / srcs + includes)
 update — Tout mettre à jour (système, AUR, oh-my-zsh, plugins nvim...) via topgrade
 ff — Résumé système (fastfetch), thémé comme le reste du bureau
+── Neovim ──
+Espace e — Explorateur de fichiers
+Ctrl+P — Ouvrir un fichier du projet
+Espace f g — Chercher du texte dans le projet
+gd / K — Aller à la définition / doc au survol
+grn / gra / grr — Renommer / actions rapides / références
+Flèches + Entrée — Choisir/valider l'autocomplétion (Ctrl+Espace pour l'ouvrir)
+Espace / (visuel) — Bloc commentaire norme 42
+F1 ou :Stdheader — Header 42
+jk — Sortir du mode insertion
+; — Mode commande (comme :)
+:Lazy — Gestionnaire de plugins
 EOF
