@@ -67,6 +67,7 @@ update — Tout mettre à jour (système, AUR, oh-my-zsh, plugins nvim...) via t
 ff — Résumé système (fastfetch), thémé comme le reste du bureau
 ── Neovim ──
 Espace e — Explorateur de fichiers
+Ctrl+H / Ctrl+L — Passer à la fenêtre de gauche / droite (explorateur <-> fichier)
 Ctrl+P — Ouvrir un fichier du projet
 Espace f g — Chercher du texte dans le projet
 gd / K — Aller à la définition / doc au survol

@@ -28,6 +28,13 @@ vim.opt.signcolumn = "yes" -- colonne git/erreurs toujours là, le texte ne saut
 -- (désactivé par défaut depuis Neovim 0.11).
 vim.diagnostic.config({ virtual_text = true })
 
+-- Passer d'une fenêtre à l'autre (explorateur <-> fichier) en un raccourci,
+-- au lieu de Ctrl+W puis h/j/k/l.
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Fenêtre de gauche" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Fenêtre du bas" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Fenêtre du haut" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Fenêtre de droite" })
+
 -- gd = aller à la définition (K = survol, grn = renommer, gra = actions,
 -- grr = références : déjà fournis par Neovim).
 vim.api.nvim_create_autocmd("LspAttach", {
